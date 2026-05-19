@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sykelife™ AI Shield</title>
+  <link rel="icon" href="/static/images/logo-eye.png" type="image/png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/main.css"/>
+</head>
+<body>
+  <!-- Animated background grid -->
+  <div class="bg-grid"></div>
+  <div class="scanline"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo-wrap">
+      <div class="logo-eye-container">
+        <img src="/static/images/logo-eye.png" alt="Sykelife Eye Logo" class="logo-eye"/>
+        <div class="logo-pulse"></div>
+      </div>
+      <div class="logo-text">
+        <span class="brand-name">Sykelife™</span>
+        <span class="brand-sub">AI SHIELD</span>
+      </div>
+    </div>
+    <nav class="nav-pills">
+      <button class="nav-pill active" data-tab="scan">🔍 Scan</button>
+      <button class="nav-pill" data-tab="image">📷 Image</button>
+      <button class="nav-pill" data-tab="threats">⚡ Threats</button>
+      <button class="nav-pill" data-tab="about">🛡️ About</button>
+    </nav>
+    <div class="header-stats">
+      <div class="stat-chip" id="stat-scanned">— scanned</div>
+      <div class="stat-chip danger" id="stat-risks">— high risk</div>
+    </div>
+  </header>
+
+  <!-- Hero tagline -->
+  <section class="hero">
+    <p class="hero-tag">Next-Gen Scam · Phishing · Hacker · Malware · AI Detection</p>
+    <h1 class="hero-title">DETECT. <span class="green">PROTECT.</span> EXPOSE.</h1>
+  </section>
+
+  <!-- ── TAB: SCAN ── -->
+  <main class="tab-content active" id="tab-scan">
+    <div class="input-card">
+      <div class="input-type-row">
+        <span class="input-label">WHAT ARE YOU SCANNING?</span>
+        <div class="type-chips">
+          <button class="type-chip active" data-type="auto">Auto</button>
+          <button class="type-chip" data-type="url">URL / Link</button>
+          <button class="type-chip" data-type="email">Email</button>
+          <button class="type-chip" data-type="phone">Phone</button>
+          <button class="type-chip" data-type="username">Username / Profile</button>
+          <button class="type-chip" data-type="crypto_wallet">Crypto Wallet</button>
+          <button class="type-chip" data-type="message">Message / Text</button>
+          <button class="type-chip" data-type="domain">Domain</button>
+        </div>
+      </div>
+      <textarea id="scan-input" placeholder="Paste anything suspicious here...&#10;&#10;Examples:&#10;• https://paypal-secure-login.xyz&#10;• +1 (800) 555-0199&#10;• @username_on_instagram&#10;• Your account has been suspended. Click NOW to verify...&#10;• 0x742d35Cc6634C0532925a3b8D4C9E2f9B1E4c5A&#10;" rows="6"></textarea>
+      <div class="input-actions">
+        <button class="btn-scan" id="btn-analyze" onclick="runScan()">
+          <span class="btn-icon">🔍</span> Analyze
+        </button>
+        <button class="btn-secondary" onclick="clearAll()">Clear</button>
+        <span class="shortcut-hint">Ctrl+Enter to scan</span>
+      </div>
+    </div>
+
+    <!-- Result panel -->
+    <div class="result-panel" id="result-panel" style="display:none">
+      <div class="result-header">
+        <div class="verdict-badge" id="verdict-badge"></div>
+        <div class="result-meta">
+          <span class="risk-score-label">Risk Score</span>
+          <div class="risk-score-bar"><div class="risk-score-fill" id="risk-fill"></div></div>
+          <span class="risk-score-num" id="risk-num"></span>
+        </div>
+      </div>
+
+      <p class="result-summary" id="result-summary"></p>
+
+      <div class="result-grid">
+        <div class="result-block" id="block-reasons">
+          <h3>⚠️ Risk Reasons</h3>
+          <ul id="reasons-list"></ul>
+        </div>
+        <div class="result-block" id="block-patterns">
+          <h3>🕵️ Suspicious Patterns</h3>
+          <ul id="patterns-list"></ul>
+        </div>
+        <div class="result-block" id="block-scams">
+          <h3>🧬 Similar Known Scams</h3>
+          <ul id="scams-list"></ul>
+        </div>
+        <div class="result-block" id="block-recs">
+          <h3>✅ Recommendations</h3>
+          <ul id="recs-list"></ul>
+        </div>
+      </div>
+
+      <div class="result-flags">
+        <div class="flag-chip" id="flag-domain"></div>
+        <div class="flag-chip" id="flag-urgency"></div>
+        <div class="flag-chip" id="flag-branding"></div>
+        <div class="flag-chip" id="flag-ai"></div>
+        <div class="flag-chip community-flag" id="flag-community"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-secondary small" onclick="reportToComm()">🚩 Report to Community</button>
+        <button class="btn-secondary small" onclick="copyResult()">📋 Copy Report</button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="loading-panel" id="loading-panel" style="display:none">
+      <div class="eye-scan-anim">
+        <img src="/static/images/logo-eye.png" class="scanning-eye" alt="Scanning"/>
+        <div class="scan-beam"></div>
+      </div>
+      <p class="loading-text" id="loading-text">Scanning for threats...</p>
+    </div>
+  </main>
+
+  <!-- ── TAB: IMAGE ── -->
+  <main class="tab-content" id="tab-image">
+    <div class="input-card">
+      <div class="input-label">UPLOAD IMAGE TO ANALYZE</div>
+      <p class="hint-text">Check if an image is AI-generated, a deepfake, contains scam content, fake profiles, or suspicious screenshots.</p>
+      <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
+        <div class="upload-icon">📷</div>
+        <p>Click or drag & drop an image here</p>
+        <span class="upload-hint">JPG, PNG, GIF, WEBP supported</span>
+      </div>
+      <input type="file" id="file-input" accept="image/*" style="display:none" onchange="handleImageUpload(event)"/>
+      <div id="image-preview-wrap" style="display:none">
+        <img id="image-preview" src="" alt="Preview" class="img-preview"/>
+        <button class="btn-scan" onclick="runImageScan()">
+          <span class="btn-icon">🔍</span> Analyze Image
+        </button>
+      </div>
+    </div>
+    <div class="result-panel" id="img-result-panel" style="display:none"></div>
+    <div class="loading-panel" id="img-loading" style="display:none">
+      <div class="eye-scan-anim">
+        <img src="/static/images/logo-eye.png" class="scanning-eye" alt="Scanning"/>
+        <div class="scan-beam"></div>
+      </div>
+      <p class="loading-text">Analyzing image with AI...</p>
+    </div>
+  </main>
+
+  <!-- ── TAB: THREATS ── -->
+  <main class="tab-content" id="tab-threats">
+    <div class="threats-header">
+      <h2 class="section-title">⚡ Live Threat Feed</h2>
+      <button class="btn-secondary small" onclick="loadThreats()">🔄 Refresh</button>
+    </div>
+    <div class="threats-grid" id="threats-grid">
+      <div class="empty-state">Loading community threat data...</div>
+    </div>
+  </main>
+
+  <!-- ── TAB: ABOUT ── -->
+  <main class="tab-content" id="tab-about">
+    <div class="about-card">
+      <div class="about-logo">
+        <img src="/static/images/logo-eye.png" alt="Sykelife Eye" class="about-eye"/>
+      </div>
+      <h2>Sykelife™ AI Shield</h2>
+      <p class="about-desc">Next-generation AI-powered threat detection platform. Powered by Claude AI.</p>
+
+      <div class="features-grid">
+        <div class="feature-block">🔗 URL & Link Checker</div>
+        <div class="feature-block">📧 Email Analysis</div>
+        <div class="feature-block">📱 Phone Number Check</div>
+        <div class="feature-block">👤 Profile Verification</div>
+        <div class="feature-block">₿ Crypto Wallet Scan</div>
+        <div class="feature-block">📷 AI Image Detection</div>
+        <div class="feature-block">💬 Message Analysis</div>
+        <div class="feature-block">🌐 Domain Age Check</div>
+        <div class="feature-block">🧬 Scam Pattern Match</div>
+        <div class="feature-block">🚩 Community Reports</div>
+        <div class="feature-block">⚡ Real-Time Detection</div>
+        <div class="feature-block">🛡️ Risk Scoring</div>
+      </div>
+
+      <div class="platforms">
+        <h3>Runs On</h3>
+        <div class="platform-chips">
+          <span>🍎 macOS</span>
+          <span>🪟 Windows</span>
+          <span>🐧 Linux</span>
+          <span>📱 iOS</span>
+          <span>🤖 Android</span>
+          <span>🌐 Web</span>
+        </div>
+      </div>
+
+      <div class="deploy-info">
+        <h3>Deployment</h3>
+        <p>Backend hosted on <strong>Render</strong> · Frontend served via Flask · Database: SQLite</p>
+        <code>render.yaml included for one-click deploy</code>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>Sykelife™ AI Shield</span>
+    <span>·</span>
+    <span>Powered by Claude AI</span>
+    <span>·</span>
+    <span>No data sold</span>
+    <span>·</span>
+    <span id="footer-year"></span>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
